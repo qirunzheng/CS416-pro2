@@ -1,0 +1,36 @@
+# ===== devices: real ip + real udp port =====
+DEVICE A  127.0.0.1 3000
+DEVICE B  127.0.0.1 3001
+DEVICE S1 127.0.0.1 4000
+DEVICE R1 127.0.0.1 5000
+DEVICE R2 127.0.0.1 5001
+DEVICE S2 127.0.0.1 4001
+DEVICE C  127.0.0.1 3002
+DEVICE D  127.0.0.1 3003
+
+# ===== links =====
+LINK A  S1
+LINK B  S1
+LINK S1 R1
+LINK R1 R2
+LINK R2 S2
+LINK C  S2
+LINK D  S2
+
+# ===== virtual IPs  =====
+VIRTUAL_IP A  net1.A
+VIRTUAL_IP B  net1.B
+VIRTUAL_IP C  net3.C
+VIRTUAL_IP D  net3.D
+
+# ====router ports ====
+VIRTUAL_IP R1 net1.R1
+VIRTUAL_IP R1 net2.R1
+VIRTUAL_IP R2 net2.R2
+VIRTUAL_IP R2 net3.R2
+
+# ===== gateway for each host =====
+GATEWAY A net1.R1
+GATEWAY B net1.R1
+GATEWAY C net3.R2
+GATEWAY D net3.R2
